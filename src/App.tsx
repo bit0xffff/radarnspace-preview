@@ -464,7 +464,7 @@ export default function App() {
     }}>본문으로 이동</a>
     <header className="rns-header">
       <div className="rns-wrap rns-navrow">
-        <a href="#/" className="rns-logo" aria-label="레이다앤스페이스 홈"><img src={images.logo} alt="Radar & Space Co., Ltd." /></a>
+        <a href="#/" className="rns-logo" aria-label="레이다앤스페이스 홈"><img src={images.logoLight} alt="Radar & Space Co., Ltd." /></a>
         <nav aria-label="주 메뉴">
           {menu.map(item => {
             const links = menuLinks[item.id]

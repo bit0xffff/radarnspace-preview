@@ -23,7 +23,7 @@ html::-webkit-scrollbar { display: none; }
 .rns-site .skip-link { z-index: 10; }
 .rns-site main:focus { outline: none; }
 .rns-wrap { width: min(calc(100% - 2 * var(--rns-gutter)), var(--rns-content-width)); margin-inline: auto; }
-.rns-header { --accent: var(--rns-brand-red); --rns-line: #d9d9d9; position: sticky; top: 0; z-index: 5; background: white; color: #101828; border-bottom: 1px solid var(--rns-line); }
+.rns-header { position: sticky; top: 0; z-index: 5; background: var(--rns-bg); color: var(--rns-text); border-bottom: 1px solid #31435966; }
 .rns-navrow { display: grid; grid-template-columns: minmax(175px, 1fr) auto minmax(175px, 1fr); align-items: center; min-height: 82px; }
 .rns-logo { justify-self: start; }
 .rns-logo img { width: 190px; height: auto; }
@@ -36,9 +36,9 @@ html::-webkit-scrollbar { display: none; }
 .rns-nav-group summary::-webkit-details-marker { display: none; }
 .rns-nav-group summary::after { content: ""; width: 6px; height: 6px; border: solid currentColor; border-width: 0 1px 1px 0; transform: rotate(45deg); }
 .rns-nav-group[open] summary::after { transform: rotate(225deg); }
-.rns-submenu { position: absolute; top: 100%; left: 0; z-index: 1; min-width: 196px; max-height: min(65vh, 360px); overflow: auto; padding: 6px; border: 1px solid var(--rns-line); border-top: 3px solid var(--accent); background: white; color: #101828; box-shadow: 0 10px 24px #0002; }
+.rns-submenu { position: absolute; top: 100%; left: 0; z-index: 1; min-width: 196px; max-height: min(65vh, 360px); overflow: auto; padding: 6px; border: 1px solid var(--rns-line); background: var(--rns-panel); color: var(--rns-text); box-shadow: 0 16px 32px #03070fb3; }
 .rns-submenu a { display: block; padding: 9px 10px; font-size: .875rem; }
-.rns-submenu a:hover, .rns-submenu a[aria-current] { color: var(--accent); background: #fff0f1; }
+.rns-submenu a:hover, .rns-submenu a[aria-current] { color: var(--accent); background: var(--rns-panel-emphasis); }
 .rns-hero { position: relative; isolation: isolate; overflow: hidden; background: var(--rns-bg); }
 .rns-hero-bg, .rns-hero::after { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
 .rns-hero-bg { object-fit: cover; object-position: center 35%; }
