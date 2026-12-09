@@ -33,11 +33,11 @@ export const designs = [
 ] as const
 
 export const businesses = [
-  { id: 'satellite', ...siteText.business.satellite, image: images.space },
-  { id: 'weather', ...siteText.business.weather, image: images.earth },
-  { id: 'radar', ...siteText.business.radar, image: images.radar },
-  { id: 'water', ...siteText.business.water, image: images.river },
-  { id: 'sensor', ...siteText.business.sensor, image: null },
+  { id: 'satellite', ...siteText.business.satellite, image: media('business/satellite.jpg') },
+  { id: 'weather', ...siteText.business.weather, image: media('business/weather.jpg') },
+  { id: 'radar', ...siteText.business.radar, image: media('business/radar.jpg') },
+  { id: 'water', ...siteText.business.water, image: media('business/water.jpg') },
+  { id: 'sensor', ...siteText.business.sensor, image: media('business/sensor.jpg') },
 ] as const
 
 export const applications = {

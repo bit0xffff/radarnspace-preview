@@ -128,6 +128,10 @@ a.rns-card:hover { border-color: var(--accent); box-shadow: 0 8px 22px #0001; }
 .rns-company-content > p { max-width: 700px; margin-bottom: 15px; color: var(--rns-muted); line-height: 1.75; }
 .rns-company-content > p + h2 { margin-top: 30px; }
 .rns-company-links { margin: 0 0 24px; }
+.rns-business-cards h2 { margin: 13px 0 0; font-size: 1.05rem; }
+.rns-business-cards img, .rns-business-feature img { width: 100%; aspect-ratio: 16 / 10; background: var(--rns-panel); border-radius: 5px; object-fit: contain; }
+.rns-business-feature { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: clamp(20px, 4vw, 52px); margin-bottom: 36px; }
+.rns-business-feature img { border: 1px solid var(--rns-line); }
 .rns-greeting { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); gap: clamp(18px, 4vw, 48px); align-items: start; }
 .rns-greeting img { width: 100%; max-width: 381px; }
 .rns-greeting p { margin-bottom: 14px; line-height: 1.75; color: var(--rns-muted); }
@@ -169,7 +173,7 @@ a.rns-card:hover { border-color: var(--accent); box-shadow: 0 8px 22px #0001; }
   .rns-home-hero { min-height: max(510px, calc(91svh - 82px)); }
   .rns-section { padding-block: 32px; }
   .rns-system { grid-template-columns: 1fr; gap: 20px; }
-  .rns-greeting { grid-template-columns: 1fr; }
+  .rns-greeting, .rns-business-feature { grid-template-columns: 1fr; }
   .rns-system img { height: 200px; }
 }
 @media (max-width: 430px) {

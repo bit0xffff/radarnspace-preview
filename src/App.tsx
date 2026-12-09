@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useRef, useState, type ReactNode } from 'react'
-import { applications, businesses, company, history, images } from './content'
+import { businesses, company, history, images } from './content'
 import { datasheet, library, productFamilies, productImage } from './productLibrary'
 import siteText from './site-text.json'
 import './CompanySite.css'
@@ -282,8 +282,31 @@ function ProductDetail({ product }: { product: typeof library[number] }) {
   </>
 }
 
-function CompanyContent({ page, field }: { page: string; field: string | null }) {
-  const visibleBusinesses = businesses.filter(item => !field || item.id === field)
+function BusinessContent({ business }: { business?: typeof businesses[number] }) {
+  if (business) return <section aria-labelledby="business-cases">
+    <div className="rns-business-feature">
+      <div>
+        <p className="rns-system-intro">{business.text}</p>
+        <a className="rns-button" href="#/business">사업 분야 전체 보기</a>
+      </div>
+      <img src={business.image} alt={business.imageAlt} />
+    </div>
+    <h2 id="business-cases">주요 적용 분야</h2>
+    <dl className="rns-description">
+      {business.cases.map(item => <div key={item.name}><dt>{item.name}</dt><dd>{item.text}</dd></div>)}
+    </dl>
+  </section>
+
+  return <div className="rns-grid rns-business-cards">
+    {businesses.map(item => <a className="rns-card" key={item.id} href={'#/business?field=' + item.id}>
+      <img src={item.image} alt={item.imageAlt} loading="lazy" />
+      <h2>{item.name}</h2>
+      <p>{item.text}</p>
+    </a>)}
+  </div>
+}
+
+function CompanyContent({ page, business }: { page: string; business?: typeof businesses[number] }) {
   return <div className="rns-wrap rns-company-content">
     {(page === 'about' || page.startsWith('about/')) && <nav className="rns-filters rns-company-links" aria-label="회사 소개 메뉴">
       {companyPages.map(item => <a key={item.id} href={'#/' + item.id} aria-current={page === item.id ? 'page' : undefined}>{item.label}</a>)}
@@ -309,15 +332,7 @@ function CompanyContent({ page, field }: { page: string; field: string | null })
       </div>
     </div>}
     {page === 'about/organization' && <p>공식 조직도는 자료 확인 후 게시할 예정입니다.</p>}
-    {page === 'business' && (field ? visibleBusinesses.map(business => <section key={business.id}>
-      <p className="rns-system-intro">{business.text}</p>
-      <dl className="rns-description">{applications[business.id].map(item => <div key={item.name}><dt>{item.name}</dt><dd>{item.text}</dd></div>)}</dl>
-      <a className="rns-button" href="#/business">사업 분야 전체 보기</a>
-    </section>) : <div className="rns-grid">
-      {businesses.map(business => <a className="rns-card" key={business.id} href={'#/business?field=' + business.id}>
-        <span className="rns-tag">{business.en}</span><h3>{business.name}</h3><p>{business.text}</p>
-      </a>)}
-    </div>)}
+    {page === 'business' && <BusinessContent business={business} />}
     {page === 'contact' && <dl className="rns-description">
       <div><dt>대표 전화</dt><dd><a href={'tel:' + company.phone}>{company.phone}</a></dd></div>
       <div><dt>대표 이메일</dt><dd><a href={'mailto:' + company.email}>{company.email}</a></dd></div>
@@ -412,7 +427,7 @@ export default function App() {
     about: officialMedia + 'official-company-banner.png',
     'about/greeting': officialMedia + 'company-official.png',
     'about/organization': officialMedia + 'official-company-banner.png',
-    business: business?.id === 'weather' ? officialMedia + 'korea-orbit.jpg' : business?.image ?? images.river,
+    business: business?.image ?? businesses.find(item => item.id === 'radar')?.image,
     products: images.radar,
     contact: officialMedia + 'official-contact.jpg',
     'contact/directions': officialMedia + 'official-contact.jpg',
@@ -470,7 +485,7 @@ export default function App() {
         <h1>제품을 찾을 수 없습니다.</h1><a className="rns-button" href={productPath}>전체 제품 보기</a>
       </div> : productOverview ? <><ProductOverview /><Products key={hash} params={params} overview /></> : active ? <>
         <Banner image={banner} title={title} label={active.id === 'join' ? undefined : active.title} />
-        {active.id === 'products' ? <Products key={hash} params={params} overview={false} /> : <CompanyContent page={active.id} field={business?.id ?? null} />}
+        {active.id === 'products' ? <Products key={hash} params={params} overview={false} /> : <CompanyContent page={active.id} business={business} />}
       </> : <Home />}
     </main>
     <Footer corporate={active?.id !== 'products'} />
