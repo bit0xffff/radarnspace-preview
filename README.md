@@ -1,4 +1,4 @@
-﻿# 레이다앤스페이스 홈페이지 디자인 시안
+# 레이다앤스페이스 홈페이지 디자인 시안
 
 RF 제품과 SAR 검보정 시스템을 소개하는 사내 검토용 정적 홈페이지입니다.
 
@@ -8,9 +8,9 @@ Node.js 26에서 `npm ci` 후 `npm run dev`를 실행합니다. 배포용 빌드
 
 ## 콘텐츠 편집
 
-- [src/site-text.json](src/site-text.json)에서 메인 섹션 제목, 회사 소개, 대표 연락처, 사업 분야 요약, 협력기관 목록을 관리합니다. GitHub에서 파일을 열고 연필 아이콘으로 편집한 뒤 `main`에 커밋하면 GitHub Pages에 자동 반영됩니다. 저장소 수정 권한이 필요합니다.
-- 텍스트를 바꿀 때는 `"businessTitle": "주요사업"`에서 오른쪽 따옴표 안의 값만 수정합니다. 협력기관 로고는 [public/media/partners](public/media/partners)에 두고 목록에서 파일명과 대체 텍스트용 기관명을 수정합니다.
-- 회사 연혁은 [src/site-text.json](src/site-text.json)의 `history`에서 연도별로 편집합니다. 초기 연혁의 출처는 `reference`에 있는 레이다앤스페이스 회사소개 PDF의 첫 페이지입니다.
+- [src/site-text.json](src/site-text.json)에서 메인 섹션 제목, 회사 소개, 대표 연락처, 사업 분야 요약, 협력 기관 목록을 관리합니다. GitHub에서 파일을 열고 연필 아이콘으로 편집한 뒤 `main`에 커밋하면 GitHub Pages에 자동 반영됩니다. 저장소 수정 권한이 필요합니다.
+- 텍스트를 바꿀 때는 `"businessTitle": "주요 사업"`에서 오른쪽 따옴표 안의 값만 수정합니다. 협력 기관 로고는 [public/media/partners](public/media/partners)에 두고 목록에서 파일명과 대체 텍스트용 기관명을 수정합니다.
+- 회사 연혁은 [src/site-text.json](src/site-text.json)의 `history`에서 연도별로 편집합니다. 초기 연혁의 출처는 `reference`에 있는 레이다앤스페이스 회사 소개 PDF의 첫 페이지입니다.
 - [src/content.ts](src/content.ts)에서 사업별 적용 사례를 관리합니다.
 - [src/productLibrary.ts](src/productLibrary.ts)에서 제품 모델, 제품군, 주요 사양을 관리합니다. 다운로드용 PDF는 모델명과 같은 파일명으로 [public/datasheets](public/datasheets)에 둡니다.
 - 공개 가능한 이미지와 영상은 [public/media](public/media)에 둡니다. 배포 결과물에 포함됩니다.
@@ -27,7 +27,7 @@ Node.js 26에서 `npm ci` 후 `npm run dev`를 실행합니다. 배포용 빌드
 ## 콘텐츠 및 이미지 출처
 
 - 제품 기능과 사업 연혁은 [기존 회사 홈페이지](https://www.radarnspace.kr/)와 로컬 회사소개서를 참조했습니다. 로고, 제품 이미지, 레이다 영상은 기존 회사 홈페이지의 공개 자산입니다.
-- 협력기관 로고는 [레이다앤스페이스 공식 회사소개](https://www.radarnspace.kr/about-us)와 [KT SAT 관련 보도자료 이미지](https://v.daum.net/v/20190923150540841)에서 가져왔습니다.
+- 협력 기관 로고는 [레이다앤스페이스 공식 회사 소개](https://www.radarnspace.kr/about-us)와 [KT SAT 관련 보도자료 이미지](https://v.daum.net/v/20190923150540841)에서 가져왔습니다.
 - 우주 이미지와 지구 사진은 NASA의 [STS-134 지평선 사진](https://commons.wikimedia.org/wiki/File:STS-134_view_of_a_starry_sky_and_Earth%27s_horizon.jpg)과 [Apollo 17 지구 사진](https://commons.wikimedia.org/wiki/File:The_Earth_seen_from_Apollo_17.jpg)입니다.
 - 3D 지구에는 [Three.js 예제 지구 텍스처](https://threejs.org/examples/textures/planets/earth_atmos_2048.jpg)를 사용했습니다. 궤도와 스캔은 관측 개념을 설명하는 예시입니다.
 

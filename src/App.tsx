@@ -6,15 +6,15 @@ import './CompanySite.css'
 
 const LegacyPreview = lazy(() => import('./LegacyPreview'))
 const menu = [
-  { id: 'about', label: '회사소개', title: 'Company Overview' },
-  { id: 'business', label: '주요사업', title: 'Our Business' },
+  { id: 'about', label: '회사 소개', title: 'Company Overview' },
+  { id: 'business', label: '주요 사업', title: 'Our Business' },
   { id: 'products', label: '제품', title: 'Products' },
   { id: 'contact', label: '연락처', title: 'Contact' },
-  { id: 'join', label: 'Join Us', title: 'Join Us' },
+  { id: 'join', label: '채용' },
 ] as const
 const companyPages = [
   { id: 'about', label: '회사 개요', title: 'Company Overview' },
-  { id: 'about/greeting', label: '대표인사말', title: 'CEO Message' },
+  { id: 'about/greeting', label: '대표 인사말', title: 'CEO Message' },
   { id: 'about/organization', label: '조직도', title: 'Organization' },
 ] as const
 
@@ -285,13 +285,13 @@ function ProductDetail({ product }: { product: typeof library[number] }) {
 function CompanyContent({ page, field }: { page: string; field: string | null }) {
   const visibleBusinesses = businesses.filter(item => !field || item.id === field)
   return <div className="rns-wrap rns-company-content">
-    {(page === 'about' || page.startsWith('about/')) && <nav className="rns-filters rns-company-links" aria-label="회사소개 메뉴">
+    {(page === 'about' || page.startsWith('about/')) && <nav className="rns-filters rns-company-links" aria-label="회사 소개 메뉴">
       {companyPages.map(item => <a key={item.id} href={'#/' + item.id} aria-current={page === item.id ? 'page' : undefined}>{item.label}</a>)}
     </nav>}
     {page === 'about' && <>
       <h2>{company.name}</h2>
       <p>위스페이스와 레이다솔루션은 2012년 각각 우주사업과 민간 레이다 시스템 엔지니어링 분야에서 출발했습니다. 두 회사는 2015년 합병해 레이다앤스페이스를 출범시키고 위성, 우주환경 관측, 레이다 개발 경험을 한데 모았습니다.</p>
-      <p><a className="rns-source" href={officialAbout}>공식 회사소개 ↗</a></p>
+      <p><a className="rns-source" href={officialAbout}>공식 회사 소개 ↗</a></p>
       <h2>연혁</h2><dl className="rns-description">
         {history.map(({ year, entries }) => <div key={year}>
           <dt><time dateTime={year}>{year}</time></dt>
@@ -300,12 +300,12 @@ function CompanyContent({ page, field }: { page: string; field: string | null })
       </dl>
     </>}
     {page === 'about/greeting' && <div className="rns-greeting">
-      <img className="rns-content-photo" src={officialMedia + 'company-official.png'} alt="안테나 앞에서 촬영한 레이다앤스페이스 공식 회사소개 사진" />
+      <img className="rns-content-photo" src={officialMedia + 'company-official.png'} alt="안테나 앞에서 촬영한 레이다앤스페이스 공식 회사 소개 사진" />
       <div>
         <h2>레이다앤스페이스를 찾아주셔서 감사합니다.</h2>
         <p>레이다앤스페이스는 우주사업과 민간 레이다 엔지니어링 분야에서 쌓아온 경험을 바탕으로, 지상과 우주의 관측에 필요한 기술을 개발하고 있습니다.</p>
         <p>현장마다 다른 관측 조건과 요구를 살피고, 장비 설계부터 데이터 처리까지 고객에게 필요한 솔루션을 제안하겠습니다.</p>
-        <p><a className="rns-source" href={officialAbout}>공식 회사소개를 바탕으로 작성 · 사진 출처 ↗</a></p>
+        <p><a className="rns-source" href={officialAbout}>공식 회사 소개를 바탕으로 작성 · 사진 출처 ↗</a></p>
       </div>
     </div>}
     {page === 'about/organization' && <p>공식 조직도는 자료 확인 후 게시할 예정입니다.</p>}
@@ -348,11 +348,11 @@ function Footer({ corporate }: { corporate: boolean }) {
         </section>
         {corporate ? <>
           <section lang="ko">
-            <h2>회사소개</h2>
+            <h2>회사 소개</h2>
             <ul>{companyPages.map(page => <li key={page.id}><a href={'#/' + page.id}>{page.label}</a></li>)}</ul>
           </section>
           <section lang="ko">
-            <h2>주요사업</h2>
+            <h2>주요 사업</h2>
             <ul>{businesses.map(item => <li key={item.id}><a href={'#/business?field=' + item.id}>{item.name}</a></li>)}</ul>
           </section>
         </> : <>
@@ -385,7 +385,7 @@ function Footer({ corporate }: { corporate: boolean }) {
         <p>© Radar &amp; Space Co., Ltd. All rights reserved.</p>
         <nav aria-label="Footer navigation">
           <a href="#/">Home</a>{corporate
-            ? <><a lang="ko" href="#/about">회사소개</a><a lang="ko" href="#/business">주요사업</a></>
+            ? <><a lang="ko" href="#/about">회사 소개</a><a lang="ko" href="#/business">주요 사업</a></>
             : <><a lang="ko" href={productPath}>제품</a><a href={systemsPath}>Systems</a></>}<a href="#/contact">Contact</a>
         </nav>
       </div>
@@ -469,7 +469,7 @@ export default function App() {
       {detailProduct ? <ProductDetail product={detailProduct} /> : detailModel ? <div className="rns-wrap rns-company-content">
         <h1>제품을 찾을 수 없습니다.</h1><a className="rns-button" href={productPath}>전체 제품 보기</a>
       </div> : productOverview ? <><ProductOverview /><Products key={hash} params={params} overview /></> : active ? <>
-        <Banner image={banner} title={title} label={active.id === 'join' ? 'Careers' : active.title} />
+        <Banner image={banner} title={title} label={active.id === 'join' ? undefined : active.title} />
         {active.id === 'products' ? <Products key={hash} params={params} overview={false} /> : <CompanyContent page={active.id} field={business?.id ?? null} />}
       </> : <Home />}
     </main>

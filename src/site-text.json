@@ -1,7 +1,7 @@
 {
   "home": {
-    "businessTitle": "주요사업",
-    "partnersTitle": "협력기관"
+    "businessTitle": "주요 사업",
+    "partnersTitle": "협력 기관"
   },
   "company": {
     "name": "레이다앤스페이스",
@@ -102,7 +102,7 @@
       "text": "위성 개발 지원, 위성 관제 소프트웨어 및 지상국 시스템을 다룹니다."
     },
     "weather": {
-      "name": "우주기상 및 우주감시",
+      "name": "우주 기상 및 우주 감시",
       "en": "Space Weather",
       "text": "태양풍과 전리층 관측, 우주기상 자료 처리 및 우주위험 대응에 필요한 기술을 연구합니다."
     },
