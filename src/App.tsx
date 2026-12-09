@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useState, type ReactNode } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState, type ReactNode } from 'react'
 import { applications, businesses, company, history, images } from './content'
 import { datasheet, library, productFamilies, productImage } from './productLibrary'
 import './CompanySite.css'
@@ -97,9 +97,39 @@ function DatasheetTable({ products, filtered = false }: { products: typeof libra
   </section>
 }
 
-function Banner({ image, title, label, children }: { image?: string; title: ReactNode; label?: string; children?: ReactNode }) {
-  return <section className="rns-hero">
-    {image && <img className="rns-hero-bg" src={image} alt="" fetchPriority="high" />}
+function HeroVideo() {
+  const video = useRef<HTMLVideoElement>(null)
+  const [playing, setPlaying] = useState(false)
+  useEffect(() => {
+    const player = video.current
+    if (!player) return
+    const preference = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const sync = () => {
+      if (preference.matches) player.pause()
+      else void player.play().catch(() => {})
+    }
+    sync()
+    preference.addEventListener('change', sync)
+    return () => preference.removeEventListener('change', sync)
+  }, [])
+
+  return <>
+    <video ref={video} className="rns-hero-bg rns-korea-video" src={officialMedia + 'korea-orbit.webm'}
+      poster={officialMedia + 'korea-orbit.jpg'} loop muted playsInline preload="none" aria-hidden="true"
+      onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} />
+    <button type="button" className="rns-video-toggle" aria-label={playing ? '메인 영상 일시정지' : '메인 영상 재생'}
+      onClick={() => {
+        const player = video.current
+        if (!player) return
+        if (player.paused) void player.play().catch(() => {})
+        else player.pause()
+      }}>{playing ? '영상 일시정지' : '영상 재생'}</button>
+  </>
+}
+
+function Banner({ image, video, title, label, children }: { image?: string; video?: boolean; title: ReactNode; label?: string; children?: ReactNode }) {
+  return <section className={video ? 'rns-hero rns-home-hero' : 'rns-hero'}>
+    {video ? <HeroVideo /> : image && <img className="rns-hero-bg" src={image} alt="" fetchPriority="high" />}
     <div className="rns-wrap rns-hero-layout"><div className="rns-hero-copy">
       {label && <p className="rns-hero-label">{label}</p>}
       <h1>{title}</h1>
@@ -109,12 +139,16 @@ function Banner({ image, title, label, children }: { image?: string; title: Reac
 }
 
 function Home() {
-  return <>
-    <Banner image={officialMedia + 'earth-network-hero.png'} title={company.name}>
+  return <div className="rns-home">
+    <Banner video title={<>지상에서 궤도까지,<br />관측의 범위를 넓히다</>} label={company.name}>
       <p>{company.summary}</p>
-      <a className="rns-button" href="#/about">회사소개 보기 →</a>
+      <button type="button" className="rns-home-scroll" onClick={() => {
+        const intro = document.getElementById('home-company')
+        intro?.focus({ preventScroll: true })
+        intro?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })
+      }}>회사와 사업 보기 <span aria-hidden="true">↓</span></button>
     </Banner>
-    <section className="rns-section">
+    <section id="home-company" className="rns-home-section rns-home-company" tabIndex={-1}>
       <div className="rns-wrap rns-home-intro">
         <div>
           <h2>우주 기술과 레이다 엔지니어링</h2>
@@ -124,23 +158,42 @@ function Home() {
         <img className="rns-content-photo" src={images.river} alt="하천에 설치된 표면유속 관측 장비" loading="lazy" />
       </div>
     </section>
-    <section className="rns-section rns-gray">
+    <section className="rns-home-section rns-home-business">
       <div className="rns-wrap">
         <h2>주요사업</h2>
         <div className="rns-grid rns-business-grid">
           {businesses.map(item => <a className="rns-card" key={item.id} href={'#/business?field=' + item.id}>
-            <h3>{item.name}</h3><p>{item.text}</p>
+            <h3>{item.name}</h3><p>{item.text}</p><span aria-hidden="true">↗</span>
           </a>)}
         </div>
       </div>
     </section>
-    <section className="rns-section">
+    <section className="rns-home-section rns-home-links">
       <div className="rns-wrap rns-home-notice">
         <h2>회사 소식</h2>
         <a className="rns-button" href={company.news}>공식 공지 보기 ↗</a>
       </div>
     </section>
-  </>
+    <section className="rns-home-section rns-home-partners">
+      <div className="rns-wrap">
+        <h2>협력 기관 및 주요 사업</h2>
+        <div className="rns-partnership-grid">
+          <article className="rns-card"><h3>한국전자통신연구원 (ETRI)</h3>
+            <p>창업 기업 승인 및 1실 1기업 맞춤형 기술기업 선정</p><a href={officialAbout}>회사 연혁 ↗</a>
+          </article>
+          <article className="rns-card"><h3>KT SAT</h3>
+            <p>위성관제시스템 개발 지원 및 위성관제 표준 플랫폼 개발</p><a href={officialAbout}>사업 실적 ↗</a>
+          </article>
+          <article className="rns-card"><h3>국립전파연구원</h3>
+            <p>2016년 국립전파연구원장 표창 수상</p><a href={officialAbout}>수상 이력 ↗</a>
+          </article>
+          <article className="rns-card"><h3>천리안위성 2A호 (GK-2A)</h3>
+            <p>우주기상 자료처리시스템 및 모의자료 생성 소프트웨어 개발</p><a href={company.website + 'space-business'}>우주사업 실적 ↗</a>
+          </article>
+        </div>
+      </div>
+    </section>
+  </div>
 }
 
 function ProductOverview() {
@@ -392,7 +445,7 @@ export default function App() {
     about: officialMedia + 'official-company-banner.png',
     'about/greeting': officialMedia + 'company-official.png',
     'about/organization': officialMedia + 'official-company-banner.png',
-    business: business?.image ?? images.river,
+    business: business?.id === 'weather' ? officialMedia + 'korea-orbit.jpg' : business?.image ?? images.river,
     products: images.radar,
     contact: officialMedia + 'official-contact.jpg',
     'contact/directions': officialMedia + 'official-contact.jpg',
