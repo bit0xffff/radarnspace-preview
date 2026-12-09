@@ -114,7 +114,7 @@ function HeroVideo() {
   }, [])
 
   return <>
-    <video ref={video} className="rns-hero-bg rns-korea-video" src={officialMedia + 'korea-orbit.webm'}
+    <video ref={video} className="rns-hero-bg rns-korea-video" src={officialMedia + 'home-hero.mp4'}
       poster={officialMedia + 'korea-orbit.jpg'} loop muted playsInline preload="none" aria-hidden="true"
       onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} />
     <button type="button" className="rns-video-toggle" aria-label={playing ? '메인 영상 일시정지' : '메인 영상 재생'}
