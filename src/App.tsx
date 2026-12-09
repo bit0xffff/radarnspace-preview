@@ -80,7 +80,7 @@ function CategoryCards() {
 }
 
 function DatasheetTable({ products, filtered = false }: { products: typeof library; filtered?: boolean }) {
-  return <section className="rns-section rns-gray" aria-labelledby="rns-library">
+  return <section className="rns-section rns-section-tint" aria-labelledby="rns-library">
     <div className="rns-wrap">
       <h2 id="rns-library">{filtered ? '데이터시트 자료실' : 'Datasheet Library'}</h2>
       {filtered && <p className="rns-count" role="status">제품 {products.length}개</p>}
@@ -148,7 +148,7 @@ function Home() {
         <img className="rns-content-photo" src={images.river} alt="하천에 설치된 표면유속 관측 장비" loading="lazy" />
       </div>
     </section>
-    <section className="rns-home-section rns-home-business">
+    <section className="rns-home-section rns-home-business rns-section-tint">
       <div className="rns-wrap">
         <h2>주요사업</h2>
         <div className="rns-grid rns-business-grid">
@@ -193,7 +193,7 @@ function ProductOverview() {
       <Search />
     </Banner>
     <CategoryCards />
-    <section className="rns-section rns-gray">
+    <section className="rns-section rns-section-tint">
       <div className="rns-wrap">
         <h2>Featured Products</h2>
         <div className="rns-grid">
