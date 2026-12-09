@@ -72,7 +72,6 @@ html::-webkit-scrollbar { display: none; }
 .rns-home-partners { padding-top: 0; }
 .rns-partnership-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
 .rns-partner-logo { display: grid; place-items: center; min-height: 100px; padding: 18px; border: 1px solid var(--rns-line); border-radius: 8px; background: white; }
-.rns-partner-logo-dark { background: var(--rns-panel); }
 .rns-partner-logo img { width: auto; max-width: 100%; height: auto; max-height: 48px; object-fit: contain; }
 .rns-card { padding: 19px; background: var(--rns-panel); border: 1px solid var(--rns-line); border-radius: 8px; min-width: 0; }
 a.rns-card:hover { border-color: var(--accent); box-shadow: 0 8px 22px #0001; }

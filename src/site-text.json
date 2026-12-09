@@ -42,6 +42,6 @@
     { "name": "한국천문연구원", "logo": "kasi.png" },
     { "name": "국립전파연구원 우주전파센터", "logo": "space-weather-center.jpg" },
     { "name": "한국전자통신연구원 (ETRI)", "logo": "etri.png" },
-    { "name": "KT SAT", "logo": "kt-sat.png", "darkBackground": true }
+    { "name": "KT SAT", "logo": "kt-sat-light.jpg" }
   ]
 }

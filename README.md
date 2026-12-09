@@ -26,7 +26,7 @@ Node.js 26에서 `npm ci` 후 `npm run dev`를 실행합니다. 배포용 빌드
 ## 콘텐츠 및 이미지 출처
 
 - 제품 기능과 사업 연혁은 [기존 회사 홈페이지](https://www.radarnspace.kr/)와 로컬 회사소개서를 참조했습니다. 로고, 제품 이미지, 레이다 영상은 기존 회사 홈페이지의 공개 자산입니다.
-- 협력기관 로고는 [레이다앤스페이스 공식 회사소개](https://www.radarnspace.kr/about-us)와 [KT SAT 공식 홈페이지](https://www.ktsat.com/mainPage.do)에서 가져왔습니다.
+- 협력기관 로고는 [레이다앤스페이스 공식 회사소개](https://www.radarnspace.kr/about-us)와 [KT SAT 관련 보도자료 이미지](https://v.daum.net/v/20190923150540841)에서 가져왔습니다.
 - 우주 이미지와 지구 사진은 NASA의 [STS-134 지평선 사진](https://commons.wikimedia.org/wiki/File:STS-134_view_of_a_starry_sky_and_Earth%27s_horizon.jpg)과 [Apollo 17 지구 사진](https://commons.wikimedia.org/wiki/File:The_Earth_seen_from_Apollo_17.jpg)입니다.
 - 3D 지구에는 [Three.js 예제 지구 텍스처](https://threejs.org/examples/textures/planets/earth_atmos_2048.jpg)를 사용했습니다. 궤도와 스캔은 관측 개념을 설명하는 예시입니다.
 

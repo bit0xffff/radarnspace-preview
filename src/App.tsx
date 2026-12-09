@@ -151,7 +151,7 @@ function Home() {
       <div className="rns-wrap">
         <h2 id="home-partners">{home.partnersTitle}</h2>
         <ul className="rns-partnership-grid" role="list">
-          {partners.map(partner => <li className={'rns-partner-logo' + (partner.darkBackground ? ' rns-partner-logo-dark' : '')} key={partner.logo}>
+          {partners.map(partner => <li className="rns-partner-logo" key={partner.logo}>
             <img src={officialMedia + 'partners/' + partner.logo} alt={partner.name} loading="lazy" />
           </li>)}
         </ul>
