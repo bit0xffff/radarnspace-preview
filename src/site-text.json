@@ -1,10 +1,5 @@
 {
   "home": {
-    "headline": ["우주에서 지구까지,", "하나로 잇는 관측"],
-    "scrollLabel": "회사와 사업 보기",
-    "introTitle": "우주 기술과 레이다 엔지니어링",
-    "introLink": "회사 개요와 연혁",
-    "introPhotoAlt": "하천에 설치된 표면유속 관측 장비",
     "businessTitle": "주요사업",
     "partnersTitle": "협력기관"
   },

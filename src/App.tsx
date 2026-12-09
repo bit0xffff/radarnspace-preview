@@ -119,9 +119,9 @@ function HeroVideo() {
     poster={officialMedia + 'korea-orbit.jpg'} loop muted playsInline preload="none" aria-hidden="true" />
 }
 
-function Banner({ image, video, title, label, children }: { image?: string; video?: boolean; title: ReactNode; label?: string; children?: ReactNode }) {
-  return <section className={video ? 'rns-hero rns-home-hero' : 'rns-hero'}>
-    {video ? <HeroVideo /> : image && <img className="rns-hero-bg" src={image} alt="" fetchPriority="high" />}
+function Banner({ image, title, label, children }: { image?: string; title: ReactNode; label?: string; children?: ReactNode }) {
+  return <section className="rns-hero">
+    {image && <img className="rns-hero-bg" src={image} alt="" fetchPriority="high" />}
     <div className="rns-wrap rns-hero-layout"><div className="rns-hero-copy">
       {label && <p className="rns-hero-label">{label}</p>}
       <h1>{title}</h1>
@@ -133,22 +133,9 @@ function Banner({ image, video, title, label, children }: { image?: string; vide
 function Home() {
   const { home, partners } = siteText
   return <div className="rns-home">
-    <Banner video title={home.headline.map((line, index) => <span className="rns-home-title-line" key={index}>{line}</span>)} label={company.name}>
-      <button type="button" className="rns-home-scroll" onClick={() => {
-        const intro = document.getElementById('home-company')
-        intro?.focus({ preventScroll: true })
-        intro?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })
-      }}>{home.scrollLabel} <span aria-hidden="true">↓</span></button>
-    </Banner>
-    <section id="home-company" className="rns-home-section rns-home-company" tabIndex={-1}>
-      <div className="rns-wrap rns-home-intro">
-        <div>
-          <h2>{home.introTitle}</h2>
-          <p>{company.about}</p>
-          <a className="rns-button" href="#/about">{home.introLink} →</a>
-        </div>
-        <img className="rns-content-photo" src={images.river} alt={home.introPhotoAlt} loading="lazy" />
-      </div>
+    <section className="rns-hero rns-home-hero">
+      <h1 className="sr-only">{company.name}</h1>
+      <HeroVideo />
     </section>
     <section className="rns-home-section rns-home-business rns-section-tint">
       <div className="rns-wrap">

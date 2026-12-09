@@ -8,8 +8,8 @@ Node.js 26에서 `npm ci` 후 `npm run dev`를 실행합니다. 배포용 빌드
 
 ## 콘텐츠 편집
 
-- [src/site-text.json](src/site-text.json)에서 메인 제목과 버튼 문구, 회사 소개, 대표 연락처, 사업 분야 요약, 협력기관 목록을 관리합니다. GitHub에서 파일을 열고 연필 아이콘으로 편집한 뒤 `main`에 커밋하면 GitHub Pages에 자동 반영됩니다. 저장소 수정 권한이 필요합니다.
-- 텍스트를 바꿀 때는 `"introTitle": "우주 기술과 레이다 엔지니어링"`에서 오른쪽 따옴표 안의 값만 수정합니다. `headline` 배열은 항목 순서대로 줄을 나눕니다. 협력기관 로고는 [public/media/partners](public/media/partners)에 두고 목록에서 파일명과 대체 텍스트용 기관명을 수정합니다.
+- [src/site-text.json](src/site-text.json)에서 메인 섹션 제목, 회사 소개, 대표 연락처, 사업 분야 요약, 협력기관 목록을 관리합니다. GitHub에서 파일을 열고 연필 아이콘으로 편집한 뒤 `main`에 커밋하면 GitHub Pages에 자동 반영됩니다. 저장소 수정 권한이 필요합니다.
+- 텍스트를 바꿀 때는 `"businessTitle": "주요사업"`에서 오른쪽 따옴표 안의 값만 수정합니다. 협력기관 로고는 [public/media/partners](public/media/partners)에 두고 목록에서 파일명과 대체 텍스트용 기관명을 수정합니다.
 - [src/content.ts](src/content.ts)에서 사업별 적용 사례와 연혁을 관리합니다.
 - [src/productLibrary.ts](src/productLibrary.ts)에서 제품 모델, 제품군, 주요 사양을 관리합니다. 다운로드용 PDF는 모델명과 같은 파일명으로 [public/datasheets](public/datasheets)에 둡니다.
 - 공개 가능한 이미지와 영상은 [public/media](public/media)에 둡니다. 배포 결과물에 포함됩니다.
