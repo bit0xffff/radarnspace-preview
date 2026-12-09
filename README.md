@@ -12,6 +12,7 @@ Node.js 26에서 `npm ci` 후 `npm run dev`를 실행합니다. 배포용 빌드
 - 텍스트를 바꿀 때는 `"businessTitle": "주요 사업"`에서 오른쪽 따옴표 안의 값만 수정합니다. 협력 기관 로고는 [public/media/partners](public/media/partners)에 두고 목록에서 파일명과 대체 텍스트용 기관명을 수정합니다.
 - 회사 연혁은 [src/site-text.json](src/site-text.json)의 `history`에서 연도별로 편집합니다. 초기 연혁의 출처는 `reference`에 있는 레이다앤스페이스 회사 소개 PDF의 첫 페이지입니다.
 - 주요 사업의 소개 문구, 적용 분야, 이미지 대체 텍스트는 [src/site-text.json](src/site-text.json)의 `business`에서 관리합니다. 화면용 사진은 [public/media/business](public/media/business)에 있으며, `reference`의 회사소개 PDF에서 발췌한 이미지입니다.
+- 주요 사업과 제품의 상단 배너는 [public/media/banners](public/media/banners)의 가로형 이미지를 사용합니다. 이 이미지는 분야를 설명하기 위해 생성했으며, 회사소개 PDF에서 발췌한 실제 장비 사진은 사업 카드와 상세 본문에 사용합니다.
 - [src/productLibrary.ts](src/productLibrary.ts)에서 제품 모델, 제품군, 주요 사양을 관리합니다. 다운로드용 PDF는 모델명과 같은 파일명으로 [public/datasheets](public/datasheets)에 둡니다.
 - 공개 가능한 이미지와 영상은 [public/media](public/media)에 둡니다. 배포 결과물에 포함됩니다.
 - 원본 회사소개서와 비공개 자료는 `reference/` 또는 `private/`에 보관합니다. Git에는 `public/datasheets/`의 다운로드용 PDF를 포함합니다.

@@ -24,6 +24,7 @@ const modelPath = (model: string) => productPath + '/' + model
 const officialAbout = company.website + 'about-us'
 const officialContact = company.website + 'contact'
 const officialMedia = import.meta.env.BASE_URL + 'media/'
+const bannerMedia = (name: string) => officialMedia + 'banners/' + name + '.jpg'
 const contactPages = [
   { id: 'contact', label: '문의 안내', title: 'Contact' },
   { id: 'contact/directions', label: '오시는 길', title: 'Directions' },
@@ -162,7 +163,7 @@ function Home() {
 
 function ProductOverview() {
   return <>
-    <Banner image={images.radar} title={<>RF Products &amp; Space<br />Engineering Library</>}>
+    <Banner image={bannerMedia('products')} title={<>RF Products &amp; Space<br />Engineering Library</>}>
       <p>RF modules, synthesizers, antennas, filters and SAR calibration systems from Radar &amp; Space.</p>
       <Search />
     </Banner>
@@ -425,10 +426,10 @@ export default function App() {
   const currentLink = '#/' + currentRoute + (business ? '?field=' + business.id : productFamily ? '?family=' + productFamily.id : '')
   const banner = {
     about: officialMedia + 'official-company-banner.png',
-    'about/greeting': officialMedia + 'company-official.png',
+    'about/greeting': officialMedia + 'official-company-banner.png',
     'about/organization': officialMedia + 'official-company-banner.png',
-    business: business?.image ?? businesses.find(item => item.id === 'radar')?.image,
-    products: images.radar,
+    business: bannerMedia(business?.id ?? 'radar'),
+    products: bannerMedia('products'),
     contact: officialMedia + 'official-contact.jpg',
     'contact/directions': officialMedia + 'official-contact.jpg',
     join: officialMedia + 'official-company-banner.png',
