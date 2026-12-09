@@ -97,11 +97,7 @@ export const projects = [
 
 
 
-export const history = [
-  { name: '2012', text: '위스페이스와 레이다솔루션 설립' },
-  { name: '2015', text: '두 회사 합병 및 레이다앤스페이스 출범' },
-  { name: '2018', text: '하천레이다 생산 공장 등록' },
-]
+export const history = siteText.history
 
 export const software = [
   { name: '위성 관제 소프트웨어', text: '위성 원격 명령, 궤도 예측과 데이터 송수신을 지원하는 지상국 소프트웨어입니다.' },

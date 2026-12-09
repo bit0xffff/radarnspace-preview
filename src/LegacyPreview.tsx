@@ -200,7 +200,17 @@ function Detail({ page }: { page: Exclude<Page, ''> }) {
       <img src={images.space} alt="궤도에서 촬영한 국제우주정거장" />
       <div><h2>{company.name}</h2><p>{company.about}</p></div>
     </section>}
-    {page === 'about' && <section className='detail-section'><h2>연혁</h2><dl className='editorial-list'>{history.map(item => <div key={item.name}><dt>{item.name}</dt><dd>{item.text}</dd></div>)}</dl><h2 className='organization-heading'>조직</h2><p>위성 관제, 우주환경 연구, 민간 레이다 시스템 분야의 기술 인력이 프로젝트를 수행합니다.</p></section>}
+    {page === 'about' && <section className="detail-section">
+      <h2>연혁</h2>
+      <dl className="editorial-list">
+        {history.map(({ year, entries }) => <div key={year}>
+          <dt><time dateTime={year}>{year}</time></dt>
+          <dd><ul className="space-y-2">{entries.map(entry => <li key={entry}>{entry}</li>)}</ul></dd>
+        </div>)}
+      </dl>
+      <h2 className="organization-heading">조직</h2>
+      <p>위성 관제, 우주환경 연구, 민간 레이다 시스템 분야의 기술 인력이 프로젝트를 수행합니다.</p>
+    </section>}
     {page === 'business' && <BusinessList />}
     {page === 'products' && <Products />}
     {page === 'research' && <section className='detail-section'><h2>핵심 기술</h2><dl className='editorial-list'>{research.map(item => <div key={item.name}><dt>{item.name}</dt><dd>{item.text}</dd></div>)}</dl><h2 className='organization-heading'>특허·인증</h2><p>회사소개서에 소개된 출원 항목으로 태양전파 노이즈 경보 시스템과 스마트 위치기반 공사현장 안전관리 시스템이 있습니다.</p></section>}

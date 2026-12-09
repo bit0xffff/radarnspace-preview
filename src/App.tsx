@@ -293,7 +293,10 @@ function CompanyContent({ page, field }: { page: string; field: string | null })
       <p>위스페이스와 레이다솔루션은 2012년 각각 우주사업과 민간 레이다 시스템 엔지니어링 분야에서 출발했습니다. 두 회사는 2015년 합병해 레이다앤스페이스를 출범시키고 위성, 우주환경 관측, 레이다 개발 경험을 한데 모았습니다.</p>
       <p><a className="rns-source" href={officialAbout}>공식 회사소개 ↗</a></p>
       <h2>연혁</h2><dl className="rns-description">
-        {history.map(item => <div key={item.name}><dt>{item.name}</dt><dd>{item.text}</dd></div>)}
+        {history.map(({ year, entries }) => <div key={year}>
+          <dt><time dateTime={year}>{year}</time></dt>
+          <dd><ul className="space-y-2">{entries.map(entry => <li key={entry}>{entry}</li>)}</ul></dd>
+        </div>)}
       </dl>
     </>}
     {page === 'about/greeting' && <div className="rns-greeting">
