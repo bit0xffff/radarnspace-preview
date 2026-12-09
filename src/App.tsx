@@ -99,10 +99,11 @@ function DatasheetTable({ products, filtered = false }: { products: typeof libra
 
 function HeroVideo() {
   const video = useRef<HTMLVideoElement>(null)
-  const [playing, setPlaying] = useState(false)
   useEffect(() => {
     const player = video.current
     if (!player) return
+    player.defaultPlaybackRate = 0.8
+    player.playbackRate = 0.8
     const preference = window.matchMedia('(prefers-reduced-motion: reduce)')
     const sync = () => {
       if (preference.matches) player.pause()
@@ -113,18 +114,8 @@ function HeroVideo() {
     return () => preference.removeEventListener('change', sync)
   }, [])
 
-  return <>
-    <video ref={video} className="rns-hero-bg rns-korea-video" src={officialMedia + 'home-hero.mp4'}
-      poster={officialMedia + 'korea-orbit.jpg'} loop muted playsInline preload="none" aria-hidden="true"
-      onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} />
-    <button type="button" className="rns-video-toggle" aria-label={playing ? '메인 영상 일시정지' : '메인 영상 재생'}
-      onClick={() => {
-        const player = video.current
-        if (!player) return
-        if (player.paused) void player.play().catch(() => {})
-        else player.pause()
-      }}>{playing ? '영상 일시정지' : '영상 재생'}</button>
-  </>
+  return <video ref={video} className="rns-hero-bg rns-korea-video" src={officialMedia + 'home-hero.mp4'}
+    poster={officialMedia + 'korea-orbit.jpg'} loop muted playsInline preload="none" aria-hidden="true" />
 }
 
 function Banner({ image, video, title, label, children }: { image?: string; video?: boolean; title: ReactNode; label?: string; children?: ReactNode }) {
@@ -140,8 +131,7 @@ function Banner({ image, video, title, label, children }: { image?: string; vide
 
 function Home() {
   return <div className="rns-home">
-    <Banner video title={<>지상에서 궤도까지,<br />관측의 범위를 넓히다</>} label={company.name}>
-      <p>{company.summary}</p>
+    <Banner video title={<>우주에서 지구까지,<br />하나로 잇는 관측</>} label={company.name}>
       <button type="button" className="rns-home-scroll" onClick={() => {
         const intro = document.getElementById('home-company')
         intro?.focus({ preventScroll: true })
