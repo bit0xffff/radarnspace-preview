@@ -1,3 +1,5 @@
+import siteText from './site-text.json'
+
 const media = (file: string) => import.meta.env.BASE_URL + 'media/' + file
 
 export const images = {
@@ -17,16 +19,11 @@ export const images = {
 }
 
 export const company = {
-  name: '레이다앤스페이스',
+  ...siteText.company,
   reelHeadline: '관측의 범위를 넓히다.',
   headlines: { a: ['지상에서', '궤도까지.'], b: ['우주를 관측하는', '기술을 만듭니다.'], c: ['지구를 읽고', '우주를 보다.'] } as Record<string, string[]>,
-  summary: '위성 시스템과 레이다 엔지니어링, 데이터 처리 소프트웨어로 지상과 우주의 관측 과제를 다룹니다.',
-  about: '레이다앤스페이스는 2015년 위스페이스와 레이다솔루션의 합병으로 출범했습니다. 위성 관제와 우주환경 연구, 민간 레이다 시스템 분야의 경험을 바탕으로 관측 장비와 데이터 처리 소프트웨어를 개발합니다.',
   website: 'https://www.radarnspace.kr/',
   news: 'https://www.radarnspace.kr/forum',
-  email: 'parksj@radarnspace.kr',
-  phone: '042-341-1991',
-  address: '대전광역시 유성구 관평동 한신에스메카 314호',
 }
 
 export const designs = [
@@ -36,11 +33,11 @@ export const designs = [
 ] as const
 
 export const businesses = [
-  { id: 'satellite', name: '위성 시스템', en: 'Satellite Systems', text: '위성 개발 지원, 위성 관제 소프트웨어 및 지상국 시스템을 다룹니다.', image: images.space },
-  { id: 'weather', name: '우주기상 및 우주감시', en: 'Space Weather', text: '태양풍과 전리층 관측, 우주기상 자료 처리 및 우주위험 대응에 필요한 기술을 연구합니다.', image: images.earth },
-  { id: 'radar', name: '레이다 시스템', en: 'Radar Systems', text: '항공기 검출, 해양 관측, 선박 안전 등 목적에 맞는 레이다 시스템을 개발합니다.', image: images.radar },
-  { id: 'water', name: '환경 및 수자원', en: 'Water & Environment', text: '하천 표면 유속 관측과 위성영상 처리를 활용해 물관리와 환경 관측을 지원합니다.', image: images.river },
-  { id: 'sensor', name: '지능형 시스템', en: 'AI Sensor Networks', text: '건설 현장과 도시 환경에서 센서 데이터를 수집하고 분석하는 기술을 다룹니다.', image: null },
+  { id: 'satellite', ...siteText.business.satellite, image: images.space },
+  { id: 'weather', ...siteText.business.weather, image: images.earth },
+  { id: 'radar', ...siteText.business.radar, image: images.radar },
+  { id: 'water', ...siteText.business.water, image: images.river },
+  { id: 'sensor', ...siteText.business.sensor, image: null },
 ] as const
 
 export const applications = {

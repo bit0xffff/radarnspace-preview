@@ -1,0 +1,52 @@
+{
+  "home": {
+    "headline": ["우주에서 지구까지,", "하나로 잇는 관측"],
+    "scrollLabel": "회사와 사업 보기",
+    "introTitle": "우주 기술과 레이다 엔지니어링",
+    "introLink": "회사 개요와 연혁",
+    "introPhotoAlt": "하천에 설치된 표면유속 관측 장비",
+    "businessTitle": "주요사업",
+    "partnersTitle": "협력기관"
+  },
+  "company": {
+    "name": "레이다앤스페이스",
+    "summary": "위성 시스템과 레이다 엔지니어링, 데이터 처리 소프트웨어로 지상과 우주의 관측 과제를 다룹니다.",
+    "about": "레이다앤스페이스는 2015년 위스페이스와 레이다솔루션의 합병으로 출범했습니다. 위성 관제와 우주환경 연구, 민간 레이다 시스템 분야의 경험을 바탕으로 관측 장비와 데이터 처리 소프트웨어를 개발합니다.",
+    "email": "parksj@radarnspace.kr",
+    "phone": "042-341-1991",
+    "address": "대전광역시 유성구 관평동 한신에스메카 314호"
+  },
+  "business": {
+    "satellite": {
+      "name": "위성 시스템",
+      "en": "Satellite Systems",
+      "text": "위성 개발 지원, 위성 관제 소프트웨어 및 지상국 시스템을 다룹니다."
+    },
+    "weather": {
+      "name": "우주기상 및 우주감시",
+      "en": "Space Weather",
+      "text": "태양풍과 전리층 관측, 우주기상 자료 처리 및 우주위험 대응에 필요한 기술을 연구합니다."
+    },
+    "radar": {
+      "name": "레이다 시스템",
+      "en": "Radar Systems",
+      "text": "항공기 검출, 해양 관측, 선박 안전 등 목적에 맞는 레이다 시스템을 개발합니다."
+    },
+    "water": {
+      "name": "환경 및 수자원",
+      "en": "Water & Environment",
+      "text": "하천 표면 유속 관측과 위성영상 처리를 활용해 물관리와 환경 관측을 지원합니다."
+    },
+    "sensor": {
+      "name": "지능형 시스템",
+      "en": "AI Sensor Networks",
+      "text": "건설 현장과 도시 환경에서 센서 데이터를 수집하고 분석하는 기술을 다룹니다."
+    }
+  },
+  "partners": [
+    { "name": "한국천문연구원", "logo": "kasi.png" },
+    { "name": "국립전파연구원 우주전파센터", "logo": "space-weather-center.jpg" },
+    { "name": "한국전자통신연구원 (ETRI)", "logo": "etri.png" },
+    { "name": "KT SAT", "logo": "kt-sat.png", "darkBackground": true }
+  ]
+}

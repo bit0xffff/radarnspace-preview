@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useRef, useState, type ReactNode } from 'react'
 import { applications, businesses, company, history, images } from './content'
 import { datasheet, library, productFamilies, productImage } from './productLibrary'
+import siteText from './site-text.json'
 import './CompanySite.css'
 
 const LegacyPreview = lazy(() => import('./LegacyPreview'))
@@ -130,27 +131,28 @@ function Banner({ image, video, title, label, children }: { image?: string; vide
 }
 
 function Home() {
+  const { home, partners } = siteText
   return <div className="rns-home">
-    <Banner video title={<>우주에서 지구까지,<br />하나로 잇는 관측</>} label={company.name}>
+    <Banner video title={home.headline.map((line, index) => <span className="rns-home-title-line" key={index}>{line}</span>)} label={company.name}>
       <button type="button" className="rns-home-scroll" onClick={() => {
         const intro = document.getElementById('home-company')
         intro?.focus({ preventScroll: true })
         intro?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })
-      }}>회사와 사업 보기 <span aria-hidden="true">↓</span></button>
+      }}>{home.scrollLabel} <span aria-hidden="true">↓</span></button>
     </Banner>
     <section id="home-company" className="rns-home-section rns-home-company" tabIndex={-1}>
       <div className="rns-wrap rns-home-intro">
         <div>
-          <h2>우주 기술과 레이다 엔지니어링</h2>
+          <h2>{home.introTitle}</h2>
           <p>{company.about}</p>
-          <a className="rns-button" href="#/about">회사 개요와 연혁 →</a>
+          <a className="rns-button" href="#/about">{home.introLink} →</a>
         </div>
-        <img className="rns-content-photo" src={images.river} alt="하천에 설치된 표면유속 관측 장비" loading="lazy" />
+        <img className="rns-content-photo" src={images.river} alt={home.introPhotoAlt} loading="lazy" />
       </div>
     </section>
     <section className="rns-home-section rns-home-business rns-section-tint">
       <div className="rns-wrap">
-        <h2>주요사업</h2>
+        <h2>{home.businessTitle}</h2>
         <div className="rns-grid rns-business-grid">
           {businesses.map(item => <a className="rns-card" key={item.id} href={'#/business?field=' + item.id}>
             <h3>{item.name}</h3><p>{item.text}</p><span aria-hidden="true">↗</span>
@@ -158,29 +160,14 @@ function Home() {
         </div>
       </div>
     </section>
-    <section className="rns-home-section rns-home-links">
-      <div className="rns-wrap rns-home-notice">
-        <h2>회사 소식</h2>
-        <a className="rns-button" href={company.news}>공식 공지 보기 ↗</a>
-      </div>
-    </section>
-    <section className="rns-home-section rns-home-partners">
+    <section className="rns-home-section rns-home-partners" aria-labelledby="home-partners">
       <div className="rns-wrap">
-        <h2>협력 기관 및 주요 사업</h2>
-        <div className="rns-partnership-grid">
-          <article className="rns-card"><h3>한국전자통신연구원 (ETRI)</h3>
-            <p>창업 기업 승인 및 1실 1기업 맞춤형 기술기업 선정</p><a href={officialAbout}>회사 연혁 ↗</a>
-          </article>
-          <article className="rns-card"><h3>KT SAT</h3>
-            <p>위성관제시스템 개발 지원 및 위성관제 표준 플랫폼 개발</p><a href={officialAbout}>사업 실적 ↗</a>
-          </article>
-          <article className="rns-card"><h3>국립전파연구원</h3>
-            <p>2016년 국립전파연구원장 표창 수상</p><a href={officialAbout}>수상 이력 ↗</a>
-          </article>
-          <article className="rns-card"><h3>천리안위성 2A호 (GK-2A)</h3>
-            <p>우주기상 자료처리시스템 및 모의자료 생성 소프트웨어 개발</p><a href={company.website + 'space-business'}>우주사업 실적 ↗</a>
-          </article>
-        </div>
+        <h2 id="home-partners">{home.partnersTitle}</h2>
+        <ul className="rns-partnership-grid" role="list">
+          {partners.map(partner => <li className={'rns-partner-logo' + (partner.darkBackground ? ' rns-partner-logo-dark' : '')} key={partner.logo}>
+            <img src={officialMedia + 'partners/' + partner.logo} alt={partner.name} loading="lazy" />
+          </li>)}
+        </ul>
       </div>
     </section>
   </div>
